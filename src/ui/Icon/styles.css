@@ -1,0 +1,16 @@
+.Icon {
+  display: inline-block;
+  color: var(--color-text);
+}
+
+.Icon path,
+.Icon circle,
+.Icon rect,
+.Icon polygon,
+.Icon line,
+.Icon polyline {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+

@@ -1,0 +1,81 @@
+.Switch {
+  --switch-scale: 1; /* scale multiplier */
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8px * var(--switch-scale));
+  cursor: pointer;
+  user-select: none;
+  /* border: 1px solid var(--color-accent); */
+  /* border-radius: 6px; */
+}
+
+.Switch__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  /* border: 1px solid var(--color-accent); */
+}
+
+.Switch__track {
+  position: relative;
+  width: calc(44px * var(--switch-scale));
+  height: calc(24px * var(--switch-scale));
+  background: var(--color-bg);
+  border: 1px solid var(--color-bg);
+  border-radius: 6px; /* rectangular track with slight rounding */
+  transition: background 0.2s ease, border-color 0.2s ease;
+  display: inline-block;
+  border: 1px solid var(--color-primary);
+}
+
+.Switch__thumb {
+  position: absolute;
+  /* vertical center: (track - 2*border - thumb) / 2 = 2px*scale - 1px */
+  top: calc(2px * var(--switch-scale) - 1px);
+  left: calc(2px * var(--switch-scale));
+  width: calc(20px * var(--switch-scale));
+  height: calc(20px * var(--switch-scale));
+  background: var(--color-primary);
+  border-radius: 4px; /* rectangular thumb */
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.Switch__track.is-on {
+  background: var(--color-bg);
+}
+
+.Switch__track.is-on .Switch__thumb {
+  /* deltaX = (W - 2*b) - T - 2*L = (44*s - 2px) - (20*s) - 2*(2*s) = 20*s - 2px */
+  transform: translateX(calc(20px * var(--switch-scale) - 2px));
+  background: var(--color-primary);
+}
+
+.Switch__text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.Switch__icon {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.Switch__icon svg {
+  width: calc(14px * var(--switch-scale));
+  height: calc(14px * var(--switch-scale));
+  display: block; /* remove inline SVG baseline gap */
+}
+
+.Switch__icon--sun {
+  left: 75%;
+}
+
+.Switch__icon--moon {
+  left: 25%;
+}
+
+

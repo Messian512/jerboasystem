@@ -1,0 +1,40 @@
+.Dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.Dropdown__button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--color-bg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.Dropdown__menu {
+  position: absolute;
+  right: 0;
+  margin-top: 6px;
+  min-width: 160px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-bg-tint);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.24);
+  padding: 6px 0;
+  z-index: 1001;
+}
+
+.Dropdown__item {
+  padding: 8px 12px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.Dropdown__item:hover,
+.Dropdown__item.is-active {
+  background: var(--color-bg-tint);
+}
+
+
